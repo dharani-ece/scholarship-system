@@ -16,6 +16,7 @@ The Python agent in the repo root follows `plan.md`; this app follows `SPEC.md`.
 Document upload with Blob and review, approvals with budget check, disbursements, outside tracker, bulk mailing UI, reports (Excel/PDF), AI features (M7-M8), shadcn/ui styling, Playwright tests, status history.
 
 ## Run
+With no `DATABASE_URL` set, local development uses an embedded Postgres (PGlite, stored in `web/.data`) that migrates and seeds itself on first request, including demo staff accounts `admin@demo.test` and `officer@demo.test` (password in `src/db/client.ts`). It is never used on Vercel. Set `DATABASE_URL` to use Neon.
 ```powershell
 cd web
 copy .env.example .env.local   # fill DATABASE_URL, AUTH_SECRET (32+ chars), CRON_SECRET, APP_URL

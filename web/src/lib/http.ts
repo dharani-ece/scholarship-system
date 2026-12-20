@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { ZodType } from "zod";
 import { currentUser, type User } from "./auth";
+import { dbReady } from "@/db/client";
 
 export class HttpError extends Error {
   constructor(public status: number, message: string) { super(message); }
@@ -9,7 +10,7 @@ export const err = (status: number, message: string) => NextResponse.json({ erro
 
 /** Run a handler; HttpError becomes {error}, anything else a generic 500 (no internals leaked). */
 export async function handle(fn: () => Promise<Response>): Promise<Response> {
-  try { return await fn(); }
+  try { await dbReady(); return await fn(); }
   catch (e) {
     if (e instanceof HttpError) return err(e.status, e.message);
     console.error(e);
